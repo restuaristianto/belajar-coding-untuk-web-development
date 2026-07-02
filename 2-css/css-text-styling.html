@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 03 CSS: Manipulasi Gaya Teks</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.7;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        h1 {
+            color: #2563eb;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0f172a;
+            font-size: 1.4rem;
+            margin: 30px 0 15px 0;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        code {
+            background-color: #f1f5f9;
+            color: #b91c1c;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+        }
+        pre {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 15px 0;
+        }
+        .demo-box {
+            background-color: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .demo-title {
+            font-weight: bold;
+            color: #1e40af;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        /* LIVE PREVIEW TEXT STYLING */
+        .custom-font {
+            font-family: 'Georgia', serif;
+            font-size: 1.25rem;
+        }
+        .text-bold-italic {
+            font-weight: bold;
+            font-style: italic;
+        }
+        .text-spacing-decor {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-decoration: underline;
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="../index.html" class="back-link">← Kembali ke Dashboard</a>
+        
+        <h1>Materi 03: Manipulasi Gaya Teks</h1>
+        <p>Mengatur tipografi adalah salah satu pilar utama dalam desain web. CSS menyediakan banyak sekali properti bawaan untuk memodifikasi bentuk, ukuran, dan gaya dari teks.</p>
+
+        <!-- SEKSI 1: PROPERTI UTAMA -->
+        <h2>1. Properti Dasar Tipografi CSS</h2>
+        <p>Berikut adalah properti yang paling sering dipakai untuk mengontrol visual teks:</p>
+        
+        <ul>
+            <li><strong><code>font-family</code></strong>: Menentukan jenis font/huruf yang digunakan (misal: Arial, Georgia, sans-serif).</li>
+            <li><strong><code>font-size</code></strong>: Mengatur ukuran huruf (bisa memakai satuan <code>px</code>, <code>rem</code>, atau <code>em</code>).</li>
+            <li><strong><code>font-weight</code></strong>: Mengatur ketebalan huruf (misal: <code>bold</code>, <code>normal</code>, atau angka seperti <code>600</code>).</li>
+            <li><strong><code>text-transform</code></strong>: Mengubah format huruf kapital (<code>uppercase</code>, <code>lowercase</code>, <code>capitalize</code>).</li>
+            <li><strong><code>letter-spacing</code></strong>: Mengatur jarak renggang antar karakter/huruf.</li>
+        </ul>
+
+        <pre>/* Contoh konfigurasi gaya teks */
+.judul-artikel {
+    font-family: 'Arial', sans-serif;
+    font-size: 28px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}</pre>
+
+        <!-- SEKSI LIVE DEMO -->
+        <h2>Hasil Live Demo di Browser</h2>
+        <p>Coba perhatikan perubahan bentuk teks di bawah ini yang sudah dimodifikasi lewat properti CSS di atas:</p>
+        
+        <div class="demo-box">
+            <div class="demo-title">Live Preview</div>
+            <p class="custom-font">1. Paragraf ini menggunakan jenis font Georgia dengan ukuran agak besar.</p>
+            <p class="text-bold-italic">2. Paragraf ini dibuat menjadi tebal sekaligus miring lewat CSS.</p>
+            <p class="text-spacing-decor">3. teks ini otomatis kapital, renggang, dan bergaris bawah.</p>
+        </div>
+
+        <!-- TOMBOL NAVIGASI BAWAH -->
+        <div style="display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+            <a href="css-selector.html" style="padding: 10px 20px; background-color: #f1f5f9; color: #475569; text-decoration: none; border-radius: 8px; font-weight: 600;">&larr; Materi Sebelumnya</a>
+            <a href="css-flexbox.html" style="padding: 10px 20px; background-color: #2563eb; color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">Materi Selanjutnya &rarr;</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

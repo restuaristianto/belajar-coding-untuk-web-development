@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 01 CSS: Integrasi & Aturan CSS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.7;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        h1 {
+            color: #2563eb;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0f172a;
+            font-size: 1.4rem;
+            margin: 30px 0 15px 0;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        code {
+            background-color: #f1f5f9;
+            color: #b91c1c;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+        }
+        pre {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 15px 0;
+        }
+        .demo-box {
+            background-color: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .demo-title {
+            font-weight: bold;
+            color: #1e40af;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        /* TAMPILAN ELEMEN LIVE PREVIEW KHUSUS */
+        .box-biru {
+            background-color: #3b82f6;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="../index.html" class="back-link">← Kembali ke Dashboard</a>
+        
+        <h1>Materi 01: Integrasi & Aturan CSS</h1>
+        <p>CSS (Cascading Style Sheets) adalah bahasa yang digunakan untuk mengatur tampilan, warna, layout, dan estetika dari sebuah halaman web yang dibuat dengan HTML.</p>
+
+        <!-- SEKSI 1: ANATOMI CSS -->
+        <h2>1. Aturan Penulisan (Syntax) CSS</h2>
+        <p>CSS bekerja dengan cara memilih elemen HTML lalu mengubah propertinya. Struktur dasarnya terdiri dari <code>Selector</code>, <code>Property</code>, dan <code>Value</code>.</p>
+        
+        <pre>selector {
+    property: value;
+}</pre>
+        <p>Contoh nyata untuk mengubah semua warna teks judul (h1) menjadi biru:</p>
+        <pre>h1 {
+    color: blue;
+    font-size: 24px;
+}</pre>
+
+        <!-- SEKSI 2: CARA INTEGRASI -->
+        <h2>2. 3 Cara Memasang CSS ke HTML</h2>
+        <p>Ada tiga metode berbeda untuk menghubungkan kode CSS ke dalam dokumen HTML:</p>
+        <ul>
+            <li><strong>Inline CSS</strong>: Ditulis langsung di dalam tag HTML menggunakan atribut <code>style=""</code>.</li>
+            <li><strong>Internal CSS</strong>: Ditulis di dalam tag <code>&lt;style&gt;</code> yang diletakkan di bagian <code>&lt;head&gt;</code> (seperti halaman materi ini).</li>
+            <li><strong>External CSS</strong>: Kode CSS ditulis di file terpisah (misal: <code>style.css</code>) lalu dipanggil menggunakan tag <code>&lt;link rel="stylesheet" href="..."&gt;</code>.</li>
+        </ul>
+
+        <!-- SEKSI LIVE DEMO -->
+        <h2>Hasil Live Demo di Browser</h2>
+        <p>Di bawah ini adalah elemen HTML biasa yang telah dimanipulasi menggunakan aturan warna dan layout dari CSS Internal:</p>
+        
+        <div class="demo-box">
+            <div class="demo-title">Live Preview</div>
+            <div class="box-biru">
+                Halo! Kotak ini berwarna biru, teksnya putih di tengah berkat sentuhan properti CSS.
+            </div>
+        </div>
+
+        <!-- TOMBOL NAVIGASI BAWAH -->
+        <div style="display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+            <a href="../index.html" style="padding: 10px 20px; background-color: #f1f5f9; color: #475569; text-decoration: none; border-radius: 8px; font-weight: 600;">&larr; Ke Dashboard</a>
+            <a href="css-selector.html" style="padding: 10px 20px; background-color: #2563eb; color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">Materi Selanjutnya &rarr;</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

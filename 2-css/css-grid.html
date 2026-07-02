@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 05 CSS: Layout Kompleks: CSS Grid</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.7;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        h1 {
+            color: #2563eb;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0f172a;
+            font-size: 1.4rem;
+            margin: 30px 0 15px 0;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        code {
+            background-color: #f1f5f9;
+            color: #b91c1c;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+        }
+        pre {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 15px 0;
+        }
+        .demo-box {
+            background-color: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .demo-title {
+            font-weight: bold;
+            color: #1e40af;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        /* LIVE PREVIEW GRID STYLING */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* Membagi menjadi 3 kolom rata */
+            gap: 15px;                              /* Jarak antar kotak */
+            background-color: #cbd5e1;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .grid-item {
+            background-color: #3b82f6;
+            color: white;
+            padding: 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="../index.html" class="back-link">← Kembali ke Dashboard</a>
+        
+        <h1>Materi 05: Layout Kompleks: CSS Grid</h1>
+        <p>CSS Grid Layout adalah sistem tata letak berbasis dua dimensi (baris dan kolom sekaligus). Grid sangat cocok digunakan untuk membangun struktur layout halaman web skala besar seperti tata letak majalah, koran, atau dashboard aplikasi.</p>
+
+        <!-- SEKSI 1: CARA KERJA -->
+        <h2>1. Struktur Kolom dan Baris Grid</h2>
+        <p>Sama seperti Flexbox, Grid diaktifkan pada elemen induk dengan perintah <code>display: grid;</code>. Namun, kamu wajib menentukan seberapa banyak kolom yang ingin dibuat menggunakan properti <code>grid-template-columns</code>.</p>
+        
+        <pre>.parent-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Membuat 3 kolom berukuran sama besar */
+    gap: 10px; /* Jarak antar sel */
+}</pre>
+
+        <!-- SEKSI 2: SATUAN FR -->
+        <h2>2. Mengenal Satuan <code>fr</code> (Fractional Unit)</h2>
+        <p>Di dalam sistem CSS Grid, terdapat satuan khusus bernama <strong><code>fr</code></strong>. Satuan ini merepresentasikan pecahan ruang kosong yang tersedia. Menggunakan <code>1fr</code> berarti kotak akan otomatis membagi ruang secara adil tanpa takut layout hancur atau keluar layar.</p>
+
+        <!-- SEKSI LIVE DEMO -->
+        <h2>Hasil Live Demo di Browser</h2>
+        <p>Di bawah ini adalah demo 6 kotak item yang secara otomatis disusun rapi menjadi 3 kolom berurutan ke bawah menggunakan CSS Grid:</p>
+        
+        <div class="demo-box">
+            <div class="demo-title">Live Preview (display: grid)</div>
+            <div class="grid-container">
+                <div class="grid-item">Kanal 1</div>
+                <div class="grid-item">Kanal 2</div>
+                <div class="grid-item">Kanal 3</div>
+                <div class="grid-item">Kanal 4</div>
+                <div class="grid-item">Kanal 5</div>
+                <div class="grid-item">Kanal 6</div>
+            </div>
+        </div>
+
+        <!-- TOMBOL NAVIGASI BAWAH -->
+        <div style="display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+            <a href="css-flexbox.html" style="padding: 10px 20px; background-color: #f1f5f9; color: #475569; text-decoration: none; border-radius: 8px; font-weight: 600;">&larr; Materi Sebelumnya</a>
+            <a href="../index.html" style="padding: 10px 20px; background-color: #64748b; color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">Selesai & Modul Selanjutnya &rarr;</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

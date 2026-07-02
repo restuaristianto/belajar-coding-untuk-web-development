@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 02 CSS: Mengenal Jenis Selector</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.7;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        h1 {
+            color: #2563eb;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0f172a;
+            font-size: 1.4rem;
+            margin: 30px 0 15px 0;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        code {
+            background-color: #f1f5f9;
+            color: #b91c1c;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+        }
+        pre {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 15px 0;
+        }
+        .demo-box {
+            background-color: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .demo-title {
+            font-weight: bold;
+            color: #1e40af;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        /* LIVE PREVIEW SELECTOR STYLING */
+        .teks-hijau {
+            color: #16a34a;
+            font-weight: bold;
+        }
+        #paling-unik {
+            background-color: #facc15;
+            color: #1e293b;
+            padding: 8px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="../index.html" class="back-link">← Kembali ke Dashboard</a>
+        
+        <h1>Materi 02: Mengenal Jenis Selector</h1>
+        <p>Selector adalah pola yang digunakan oleh CSS untuk memilih satu atau beberapa elemen HTML yang ingin dimanipulasi atau diberi gaya tampilan.</p>
+
+        <!-- SEKSI 1: 3 SELECTOR UTAMA -->
+        <h2>1. Tiga Jenis Selector Dasar</h2>
+        <p>Ada tiga tingkatan selector yang paling sering digunakan dalam pembuatan website:</p>
+        
+        <ul>
+            <li><strong>Element/Tag Selector</strong>: Memilih semua elemen berdasarkan nama tag HTML-nya langsung (misal: <code>p</code>, <code>h2</code>, <code>img</code>).</li>
+            <li><strong>Class Selector</strong>: Memilih elemen berdasarkan atribut class-nya. Ditulis menggunakan tanda titik (<code>.</code>) di depan nama class. Bisa dipakai berulang kali.</li>
+            <li><strong>ID Selector</strong>: Memilih elemen berdasarkan atribut id-nya. Ditulis menggunakan tanda pagar (<code>#</code>) di depan nama id. Sifatnya unik (hanya boleh ada 1 ID yang sama per halaman).</li>
+        </ul>
+
+        <pre>/* 1. Element Selector */
+p {
+    line-height: 1.5;
+}
+
+/* 2. Class Selector */
+.teks-hijau {
+    color: green;
+}
+
+/* 3. ID Selector */
+#paling-unik {
+    background-color: yellow;
+}</pre>
+
+        <!-- SEKSI LIVE DEMO -->
+        <h2>Hasil Live Demo di Browser</h2>
+        <p>Berikut adalah pembuktian efek penerapan Class Selector dan ID Selector pada teks HTML biasa:</p>
+        
+        <div class="demo-box">
+            <div class="demo-title">Live Preview</div>
+            <p>Ini adalah paragraf biasa yang mengikuti setelan Element Selector.</p>
+            <p class="teks-hijau">Paragraf ini berwarna hijau karena ditembak menggunakan Class Selector (.teks-hijau).</p>
+            <p id="paling-unik">Paragraf ini punya background kuning karena menggunakan ID Selector (#paling-unik).</p>
+        </div>
+
+        <!-- TOMBOL NAVIGASI BAWAH -->
+        <div style="display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+            <a href="css-pengenalan.html" style="padding: 10px 20px; background-color: #f1f5f9; color: #475569; text-decoration: none; border-radius: 8px; font-weight: 600;">&larr; Materi Sebelumnya</a>
+            <a href="css-text-styling.html" style="padding: 10px 20px; background-color: #2563eb; color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">Materi Selanjutnya &rarr;</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
