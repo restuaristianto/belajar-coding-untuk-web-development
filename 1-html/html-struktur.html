@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 2: Struktur Dokumen HTML - Platform Belajar</title>
+    <style>
+        /* CSS STYLE MODERN & RESPONSIF */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            background-color: #f8fafc;
+            color: #334155;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-back a {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            transition: color 0.2s;
+        }
+
+        .nav-back a:hover {
+            color: #2563eb;
+        }
+
+        h1 {
+            color: #0f172a;
+            font-size: 2rem;
+            font-weight: 800;
+            border-bottom: 4px solid #ea580c; /* Tema HTML: Orange */
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #1e293b;
+            font-size: 1.4rem;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            border-left: 5px solid #ea580c;
+            padding-left: 12px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        /* CODE BLOCK STYLING */
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            margin: 20px 0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .code-comment { color: #64748b; font-style: italic; }
+        .code-tag { color: #f43f5e; }
+        .code-attr { color: #fb923c; }
+        .code-val { color: #38bdf8; }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: #0f172a;
+        }
+
+        /* BOX INFO ACCENT */
+        .info-box {
+            background-color: #fff7ed;
+            border-right: 4px solid #ea580c;
+            border-left: 4px solid #ea580c;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        /* NAVIGATION BUTTONS */
+        .footer-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-prev {
+            background-color: #f1f5f9;
+            color: #475569;
+        }
+
+        .btn-prev:hover { background-color: #e2e8f0; }
+
+        .btn-next {
+            background-color: #ea580c;
+            color: white;
+        }
+
+        .btn-next:hover { background-color: #c2410c; }
+
+        /* RESPONSIVE LAYOUT */
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.6rem; }
+            .footer-nav { flex-direction: column; gap: 15px; text-align: center; }
+            .btn { display: block; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Tombol navigasi atas -->
+        <div class="nav-back">
+            <a href="../index.html">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Kembali ke Dashboard Utama
+            </a>
+        </div>
+
+        <h1>Materi 2: Struktur Dasar Dokumen HTML</h1>
+        
+        <p>Setelah memahami bagaimana web bekerja, sekarang kita akan masuk ke tahap teknis pertama: membuat kerangka sebuah halaman web. Setiap file HTML yang valid di dunia ini wajib memiliki struktur pondasi standar. Ibarat tubuh manusia, struktur ini terdiri dari kepala (head) dan badan (body).</p>
+
+        <h2>1. Template Wajib Dokumen HTML</h2>
+        <p>Ketik atau perhatikan susunan kode di bawah ini. Kode inilah yang selalu kita tulis pertama kali saat membuat halaman web baru:</p>
+
+<pre>
+<span class="code-comment">&lt;!-- 1. Deklarasi Tipe Dokumen --&gt;</span>
+<span class="code-tag">&lt;!DOCTYPE <span class="code-attr">html</span>&gt;</span>
+<span class="code-tag">&lt;html <span class="code-attr">lang</span>=<span class="code-val">"id"</span>&gt;</span>
+
+<span class="code-comment">    &lt;!-- 2. Bagian Kepala (Metadata) --&gt;</span>
+    <span class="code-tag">&lt;head&gt;</span>
+        <span class="code-tag">&lt;meta <span class="code-attr">charset</span>=<span class="code-val">"UTF-8"</span>&gt;</span>
+        <span class="code-tag">&lt;meta <span class="code-attr">viewport</span>=<span class="code-val">"width=device-width, initial-scale=1.0"</span>&gt;</span>
+        <span class="code-tag">&lt;title&gt;</span>Judul Tab Browser Kamu<span class="code-tag">&lt;/title&gt;</span>
+    <span class="code-tag">&lt;/head&gt;</span>
+
+<span class="code-comment">    &lt;!-- 3. Bagian Badan (Konten Visual) --&gt;</span>
+    <span class="code-tag">&lt;body&gt;</span>
+        <span class="code-tag">&lt;h1&gt;</span>Halo Dunia!<span class="code-tag">&lt;/h1&gt;</span>
+        <span class="code-tag">&lt;p&gt;</span>Ini adalah konten yang akan dilihat user.<span class="code-tag">&lt;/p&gt;</span>
+    <span class="code-tag">&lt;/body&gt;</span>
+
+<span class="code-tag">&lt;/html&gt;</span>
+</pre>
+
+        <h2>2. Bedah Komponen Struktur Elemen</h2>
+        <p>Mari kita bedah fungsi dari masing-masing tag di atas satu per satu agar kamu paham betul kegunaannya:</p>
+        
+        <ul>
+            <li><strong><code>&lt;!DOCTYPE html&gt;</code></strong>: Ini bukanlah tag HTML biasa, melainkan sebuah deklarasi informasi kepada browser bahwa dokumen yang sedang dibaca adalah dokumen berspesifikasi <strong>HTML5</strong> (versi HTML standar modern saat ini).</li>
+            <li><strong><code>&lt;html lang="id"&gt;</code></strong>: Tag pembuka utama yang membungkus seluruh kode halaman web. Atribut <code>lang="id"</code> menandakan bahwa konten di dalam web ini dominan menggunakan Bahasa Indonesia. Ini sangat membantu mesin pencari seperti Google untuk mengindeks webmu.</li>
+            <li><strong><code>&lt;head&gt;</code></strong>: Bagian "Kandungan Informasi Belakang Layar". Apapun yang kamu tulis di dalam tag head <strong>tidak akan muncul</strong> secara langsung di halaman web, kecuali tag <code>&lt;title&gt;</code> yang muncul sebagai nama tab di browsermu. Di dalam head, kita juga meletakkan pengaturan karakter tulisan (charset), link file CSS, maupun kode pelacak SEO.</li>
+            <li><strong><code>&lt;body&gt;</code></strong>: Bagian "Badan Utama Web". Semua elemen visual yang ingin kamu perlihatkan kepada pengunjung web wajib ditulis di sini. Contohnya: teks h1, paragraf, gambar, video, tabel, hingga navigasi link.</li>
+        </ul>
+
+        <div class="info-box">
+            <strong>&#9888;&#65039; Aturan Menulis Tag (Parent & Child):</strong><br>
+            Perhatikan lekukan (indentasi) spasi ke dalam pada kode di atas. Tag <code>&lt;head&gt;</code> dan <code>&lt;body&gt;</code> berada di dalam tag <code>&lt;html&gt;</code>. Artinya, tag html adalah <em>Parent</em> (orang tua), sedangkan head dan body adalah <em>Child</em> (anak). Biasakan menulis kode menjorok ke dalam agar kodinganmu rapi dan mudah dibaca saat sudah semakin kompleks!
+        </div>
+
+        <!-- Tombol Navigasi Bawah -->
+        <div class="footer-nav">
+            <a href="html-pengenalan.html" class="btn btn-prev">&larr; Materi Sebelumnya</a>
+            <a href="html-tag-dasar.html" class="btn btn-next">Materi Selanjutnya &rarr;</a>
+        </div>
+    </div>
+
+</body>
+</html>

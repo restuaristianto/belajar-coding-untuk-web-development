@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 3: Tag & Formatting Dasar HTML - Platform Belajar</title>
+    <style>
+        /* CSS LAYOUT & INTERFACE MODERN */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            background-color: #f8fafc;
+            color: #334155;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-back a {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            transition: color 0.2s;
+        }
+
+        .nav-back a:hover {
+            color: #ea580c;
+        }
+
+        h1 {
+            color: #0f172a;
+            font-size: 2rem;
+            font-weight: 800;
+            border-bottom: 4px solid #ea580c;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: #1e293b;
+            font-size: 1.4rem;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            border-left: 5px solid #ea580c;
+            padding-left: 12px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        /* CODE BLOCK VS LIVE DEMO */
+        .grid-demo {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+        }
+
+        .demo-box {
+            background-color: #f1f5f9;
+            border: 2px dashed #cbd5e1;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .demo-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .code-tag { color: #f43f5e; }
+
+        /* TABLES */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #fff7ed;
+            color: #ea580c;
+            font-weight: 700;
+        }
+
+        /* NAVIGATION BUTTONS */
+        .footer-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-prev { background-color: #f1f5f9; color: #475569; }
+        .btn-prev:hover { background-color: #e2e8f0; }
+
+        .btn-next { background-color: #2563eb; color: white; } /* Berubah Biru karena masuk ke CSS */
+        .btn-next:hover { background-color: #1d4ed8; }
+
+        @media (min-width: 768px) {
+            .grid-demo {
+                grid-template-columns: 1fr 1fr; /* Sisi kiri kode, Sisi kanan hasil live browser */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Tombol Kembali -->
+        <div class="nav-back">
+            <a href="../index.html">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Kembali ke Dashboard Utama
+            </a>
+        </div>
+
+        <h1>Materi 3: Tag Dasar & Text Formatting</h1>
+        
+        <p>Di dalam file HTML, kita menyusun konten menggunakan berbagai jenis tag. Setiap tag memberi tahu browser fungsi dari teks yang dibungkusnya. Pada materi kali ini, kita akan mempelajari tag paling mendasar untuk membuat struktur teks tulisan panjang.</p>
+
+        <h2>1. Tag Judul (Heading)</h2>
+        <p>HTML menyediakan enam tingkatan tag judul, mulai dari <code>&lt;h1&gt;</code> sampai <code>&lt;h6&gt;</code>. Tag <code>&lt;h1&gt;</code> adalah yang terbesar (digunakan untuk judul utama), sedangkan <code>&lt;h6&gt;</code> adalah yang terkecil.</p>
+
+        <div class="grid-demo">
+            <pre>
+<span class="code-tag">&lt;h1&gt;</span>Heading Tingkat 1<span class="code-tag">&lt;/h1&gt;</span>
+<span class="code-tag">&lt;h2&gt;</span>Heading Tingkat 2<span class="code-tag">&lt;/h2&gt;</span>
+<span class="code-tag">&lt;h3&gt;</span>Heading Tingkat 3<span class="code-tag">&lt;/h3&gt;</span>
+            </pre>
+            <div class="demo-box">
+                <span class="demo-label">Hasil Tampilan Browser:</span>
+                <h1>Heading Tingkat 1</h1>
+                <h2>Heading Tingkat 2</h2>
+                <h3>Heading Tingkat 3</h3>
+            </div>
+        </div>
+
+        <h2>2. Tag Paragraf</h2>
+        <p>Untuk membuat teks bacaan biasa, kita menggunakan tag <code>&lt;p&gt;</code>. Setiap kali kita menutup tag paragraf dan membuat tag paragraf baru, browser otomatis akan memberikan jarak spasi baris kosong di bawahnya.</p>
+
+        <div class="grid-demo">
+            <pre>
+<span class="code-tag">&lt;p&gt;</span>Ini adalah paragraf pertama yang 
+berisi baris teks untuk dibaca.<span class="code-tag">&lt;/p&gt;</span>
+
+<span class="code-tag">&lt;p&gt;</span>Ini paragraf kedua. Otomatis ada 
+jarak renggang dari paragraf atas.<span class="code-tag">&lt;/p&gt;</span>
+            </pre>
+            <div class="demo-box">
+                <span class="demo-label">Hasil Tampilan Browser:</span>
+                <p style="margin-bottom: 10px;">Ini adalah paragraf pertama yang berisi baris teks untuk dibaca.</p>
+                <p>Ini paragraf kedua. Otomatis ada jarak renggang dari paragraf atas.</p>
+            </div>
+        </div>
+
+        <h2>3. Format Dekorasi Teks (Formatting)</h2>
+        <p>Agar teks penjelasan yang panjang tidak membosankan, kita bisa menebalkan, memiringkan, atau menggarisbawahi poin penting menggunakan tag formatting berikut:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Fungsi</th>
+                    <th>Tag HTML</th>
+                    <th>Contoh Penggunaan</th>
+                    <th>Hasil Kerja Browser</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Cetak Tebal</strong></td>
+                    <td><code>&lt;strong&gt;</code> atau <code>&lt;b&gt;</code></td>
+                    <td>Teks <span class="code-tag">&lt;strong&gt;</span>Penting<span class="code-tag">&lt;/strong&gt;</span></td>
+                    <td>Teks <strong>Penting</strong></td>
+                </tr>
+                <tr>
+                    <td><em>Cetak Miring</em></td>
+                    <td><code>&lt;em&gt;</code> atau <code>&lt;i&gt;</code></td>
+                    <td>Teks <span class="code-tag">&lt;em&gt;</span>Asing<span class="code-tag">&lt;/em&gt;</span></td>
+                    <td>Teks <em>Asing</em></td>
+                </tr>
+                <tr>
+                    <td><ins>Garis Bawah</ins></td>
+                    <td><code>&lt;ins&gt;</code> atau <code>&lt;u&gt;</code></td>
+                    <td>Teks <span class="code-tag">&lt;ins&gt;</span>Baru<span class="code-tag">&lt;/ins&gt;</span></td>
+                    <td>Teks <ins>Baru</ins></td>
+                </tr>
+                <tr>
+                    <td><del>Coret Teks</del></td>
+                    <td><code>&lt;del&gt;</code> atau <code>&lt;s&gt;</code></td>
+                    <td>Teks <span class="code-tag">&lt;del&gt;</span>Salah<span class="code-tag">&lt;/del&gt;</span></td>
+                    <td>Teks <del>Salah</del></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Tombol Navigasi Bawah -->
+        <div class="footer-nav">
+            <a href="html-struktur.html" class="btn btn-prev">&larr; Materi Sebelumnya</a>
+            <a href="../2-css/css-pengenalan.html" class="btn btn-next" style="background-color: #2563eb; color: #fff;">Masuk Modul CSS &rarr;</a>
+        </div>
+    </div>
+
+</body>
+</html>

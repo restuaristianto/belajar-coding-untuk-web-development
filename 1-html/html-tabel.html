@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 06: Membuat Tabel Data</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.7;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #ea580c;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        h1 {
+            color: #ea580c;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #ff7849;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0f172a;
+            font-size: 1.4rem;
+            margin: 30px 0 15px 0;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        code {
+            background-color: #f1f5f9;
+            color: #b91c1c;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+        }
+        pre {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 15px 0;
+        }
+        .demo-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #ea580c;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .demo-title {
+            font-weight: bold;
+            color: #c2410c;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        
+        /* STYLE KHAS TABEL MODERN */
+        .modern-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background-color: #ffffff;
+        }
+        .modern-table th, .modern-table td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: left;
+        }
+        .modern-table th {
+            background-color: #ea580c;
+            color: white;
+            font-weight: 600;
+        }
+        .modern-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="../index.html" class="back-link">← Kembali ke Dashboard</a>
+        
+        <h1>Materi 06: Membuat Tabel Data</h1>
+        <p>Tabel digunakan untuk menampilkan data tabular atau informasi yang tersusun rapi dalam bentuk baris (row) dan kolom (column), seperti jadwal, daftar harga, atau laporan keuangan.</p>
+
+        <!-- SEKSI 1: STRUKTUR TABEL -->
+        <h2>1. Struktur Dasar Tag Tabel</h2>
+        <p>Membuat tabel di HTML membutuhkan kerja sama dari minimal tiga komponen tag utama berikut:</p>
+        <ul>
+            <li><strong><code>&lt;table&gt;</code></strong>: Pembungkus utama seluruh area tabel.</li>
+            <li><strong><code>&lt;tr&gt;</code> (Table Row)</strong>: Digunakan untuk membuat baris baru.</li>
+            <li><strong><code>&lt;td&gt;</code> (Table Data)</strong>: Kolom sel biasa penyimpan isi data konten.</li>
+            <li><strong><code>&lt;th&gt;</code> (Table Header)</strong>: Judul kolom paling atas (teks otomatis tebal & tengah).</li>
+        </ul>
+
+        <pre>&lt;table border="1"&gt;
+    &lt;tr&gt;
+        &lt;th&gt;No&lt;/th&gt;
+        &lt;th&gt;Materi&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;1&lt;/td&gt;
+        &lt;td&gt;HTML Dasar&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</pre>
+
+        <!-- SEKSI LIVE DEMO -->
+        <h2>Hasil Live Demo di Browser</h2>
+        <p>Dibawah ini adalah visualisasi tabel data kurikulum belajar koding kamu saat ini:</p>
+        
+        <div class="demo-box">
+            <div class="demo-title">Live Preview</div>
+            
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Modul Belajar</th>
+                        <th>Target Keahlian</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>01</td>
+                        <td>HTML Dasar</td>
+                        <td>Struktur Konten Dokumen</td>
+                    </tr>
+                    <tr>
+                        <td>02</td>
+                        <td>CSS Dasar</td>
+                        <td>Desain Layout & Estetika</td>
+                    </tr>
+                    <tr>
+                        <td>03</td>
+                        <td>JavaScript</td>
+                        <td>Interaktivitas Logika Web</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <!-- TOMBOL NAVIGASI BAWAH UTUH -->
+        <div style="display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+            <a href="html-link.html" style="padding: 10px 20px; background-color: #f1f5f9; color: #475569; text-decoration: none; border-radius: 8px; font-weight: 600;">&larr; Materi Sebelumnya</a>
+            <a href="../index.html" style="padding: 10px 20px; background-color: #64748b; color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">Selesai & Modul Selanjutnya &rarr;</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
