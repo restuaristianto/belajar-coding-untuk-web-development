@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 04 JS: Struktur Data (Array & Object) Lengkap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.8;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #b45309;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        h1 {
+            color: #ca8a04;
+            font-size: 2.4rem;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #facc15;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0f172a;
+            font-size: 1.6rem;
+            margin: 40px 0 20px 0;
+            border-left: 5px solid #ca8a04;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #334155;
+            font-size: 1.2rem;
+            margin: 25px 0 10px 0;
+            font-weight: 600;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        code {
+            background-color: #f1f5f9;
+            color: #b91c1c;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+        }
+        pre {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .demo-box {
+            background-color: #fef9c3;
+            border-left: 4px solid #ca8a04;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .demo-title {
+            font-weight: bold;
+            color: #854d0e;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .info-note {
+            background-color: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+        .grid-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        .interactive-panel {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        .btn-js {
+            background-color: #ca8a04;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+            font-size: 1rem;
+        }
+        .btn-js:hover {
+            background-color: #a16207;
+        }
+        .output-screen {
+            background: #1e293b;
+            color: #38bdf8;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            min-height: 80px;
+            white-space: pre-wrap;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="../index.html" class="back-link">← Kembali ke Dashboard</a>
+        
+        <h1>Materi 04: Struktur Data (Array & Object)</h1>
+        <p>Pada materi sebelumnya, satu variabel hanya bisa menampung satu buah data. Namun, di aplikasi nyata seperti e-commerce, kita harus mengelola ratusan data produk sekaligus. Sangat tidak mungkin membuat ratusan variabel manual. Oleh karena itu, kita membutuhkan kelompok variabel khusus yang disebut <strong>Struktur Data</strong>. Di JavaScript, dua pilar utamanya adalah <strong>Array</strong> dan <strong>Object</strong>.</p>
+
+        <!-- SEKSI 1: ARRAY -->
+        <h2>1. Array (Kumpulan Data Terurut)</h2>
+        <p>Array adalah sebuah list atau daftar yang digunakan untuk menyimpan banyak nilai di dalam satu variabel tunggal. Nilai-nilai di dalam array otomatis diatur menggunakan urutan nomor yang dinamakan <strong>Index</strong>. Index selalu dimulai dari angka <code>0</code> untuk data pertama, <code>1</code> untuk data kedua, dan seterusnya.</p>
+        
+        <h3>Anatomi & Cara Mengakses Array</h3>
+        <p>Array ditandai dengan kurung siku <code>[ ]</code>, di mana setiap anggotanya dipisahkan oleh tanda koma.</p>
+        <pre>let daftarBuah = ["Mangga", "Apel", "Jeruk"];
+
+// Cara mengambil data berdasarkan index-nya
+console.log(daftarBuah[0]); // Hasilnya: Mangga
+console.log(daftarBuah[2]); // Hasilnya: Jeruk</pre>
+
+        <h3>Fungsi (Method) Manipulasi Array</h3>
+        <p>JavaScript memiliki perintah bawaan untuk mengubah data di dalam array secara instan:</p>
+        <ul>
+            <li><code>.push(dataBaru)</code>: Memasukkan data baru ke barisan paling akhir di dalam array.</li>
+            <li><code>.pop()</code>: Menghapus satu data yang berada di barisan paling akhir.</li>
+            <li><code>.length</code>: Menghitung total seluruh jumlah item yang ada di dalam array.</li>
+        </ul>
+
+        <!-- SEKSI 2: OBJECT -->
+        <h2>2. Object (Data Berpasangan Key-Value)</h2>
+        <p>Jika Array menggunakan nomor index, maka **Object** menggunakan nama label kata kunci yang disebut <strong>Key</strong> (atau Properti). Object sangat cocok digunakan untuk menggambarkan suatu benda atau identitas di dunia nyata yang memiliki karakteristik banyak, seperti data diri user, spesifikasi barang, atau status akun.</p>
+        
+        <h3>Anatomi & Cara Mengakses Object</h3>
+        <p>Object ditandai dengan kurung kurawal <code>{ }</code> dan ditulis dengan format pasangan <code>namaKey: nilai Data</code>.</p>
+        <pre>let userProfil = {
+    namaLengkap: "Restu Adi",
+    umur: 22,
+    apakahAktif: true
+};
+
+// Cara mengambil data objek menggunakan tanda titik (Dot Notation)
+console.log(userProfil.namaLengkap); // Hasilnya: Restu Adi
+console.log(userProfil.umur);        // Hasilnya: 22</pre>
+
+        <div class="info-note">
+            <strong>💡 Fakta Dunia Industri:</strong> Struktur data yang dikirim oleh server database internet biasanya berbentuk **Array of Objects** (sebuah daftar list besar yang di dalam setiap barisnya berisi data berbentuk objek).
+        </div>
+
+        <!-- SEKSI LIVE DEMO INTERAKTIF -->
+        <h2>Laboratorium Eksperimen Struktur Data</h2>
+        <p>Mari kita uji coba bagaimana kedua struktur data ini bekerja. Klik tombol simulasi di bawah untuk mengaktifkan kode JavaScript di balik layar.</p>
+        
+        <div class="demo-box">
+            <div class="demo-title">Data Simulator Engine</div>
+            
+            <div class="grid-split">
+                <!-- PANEL ARRAY -->
+                <div class="interactive-panel">
+                    <h3>Simulasi Antrean (Array)</h3>
+                    <p>Data mula-mula: <code>["Budi", "Siti"]</code>. Kita akan mensimulasikan penambahan orang baru menggunakan fungsi <code>.push()</code>.</p>
+                    <button class="btn-js" onclick="jalankanDemoArray()">Simulasi Push Array</button>
+                    <div class="output-screen" id="output-array">// Output array muncul di sini...</div>
+                </div>
+
+                <!-- PANEL OBJECT -->
+                <div class="interactive-panel">
+                    <h3>Simulasi Detail Hero (Object)</h3>
+                    <p>Membaca properti status karakter dari sebuah variabel objek game RPG secara langsung.</p>
+                    <button class="btn-js" onclick="jalankanDemoObject()">Baca Data Object</button>
+                    <div class="output-screen" id="output-object">// Output properti objek muncul di sini...</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TOMBOL NAVIGASI BAWAH -->
+        <div style="display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+            <a href="js-logika.html" style="padding: 10px 20px; background-color: #f1f5f9; color: #475569; text-decoration: none; border-radius: 8px; font-weight: 600;">&larr; Materi Sebelumnya</a>
+            <a href="js-dom.html" style="padding: 10px 20px; background-color: #ca8a04; color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">Materi Selanjutnya &rarr;</a>
+        </div>
+
+    </div>
+
+    <!-- CODE SCRIPT LOGIKA JAVASCRIPT -->
+    <script>
+        function jalankanDemoArray() {
+            // Data awal
+            let antrean = ["Budi", "Siti"];
+            let log = `Isi Antrean Awal: [${antrean.join(", ")}]\n`;
+            log += `Total Panjang: ${antrean.length} orang\n\n`;
+            
+            // Proses push data baru
+            antrean.push("Andi");
+            log += `⚡ Mengeksekusi: antrean.push("Andi")...\n`;
+            log += `Isi Antrean Sekarang: [${antrean.join(", ")}]\n`;
+            log += `Total Panjang Sekarang: ${antrean.length} orang\n`;
+            log += `Data di index ke-2 adalah: ${antrean[2]}`;
+            
+            document.getElementById('output-array').innerText = log;
+        }
+
+        function jalankanDemoObject() {
+            // Data objek hero
+            let heroData = {
+                namaHero: "Arthur Knight",
+                level: 45,
+                darahHP: 3200,
+                isReady: true
+            };
+            
+            // Mengambil properti objek satu per satu
+            let hasil = "[INFORMASI PROPERTY OBJECT]\n";
+            hasil += `Nama Hero : ${heroData.namaHero}\n`;
+            hasil += `Level     : Lv. ${heroData.level}\n`;
+            hasil += `HP Points : ${heroData.darahHP} HP\n`;
+            hasil += `Siap War  : ${heroData.isReady ? "SIAP BERTARUNG! 🔥" : "BELUM SIAP 💤"}`;
+            
+            document.getElementById('output-object').innerText = hasil;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 01 JS: Dasar Kerja JavaScript</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.7;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #b45309;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        h1 {
+            color: #ca8a04;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #facc15;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0f172a;
+            font-size: 1.4rem;
+            margin: 30px 0 15px 0;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        code {
+            background-color: #f1f5f9;
+            color: #b91c1c;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+        }
+        pre {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 15px 0;
+        }
+        .demo-box {
+            background-color: #fef9c3;
+            border-left: 4px solid #ca8a04;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .demo-title {
+            font-weight: bold;
+            color: #854d0e;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        .btn-js {
+            background-color: #ca8a04;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-js:hover {
+            background-color: #a16207;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="../index.html" class="back-link">← Kembali ke Dashboard</a>
+        
+        <h1>Materi 01: Dasar Kerja JavaScript</h1>
+        <p>JavaScript adalah bahasa pemrograman tingkat tinggi yang digunakan untuk membuat halaman website menjadi hidup, interaktif, dan dinamis (misalnya memproses form input, animasi, hingga kalkulasi data).</p>
+
+        <!-- SEKSI 1: CARA MENULIS JS -->
+        <h2>1. Menghubungkan JavaScript ke HTML</h2>
+        <p>Sama seperti CSS, kode JavaScript dapat dimasukkan ke dalam HTML menggunakan tag <strong><code>&lt;script&gt;</code></strong>. Penulisan script ini direkomendasikan ditaruh di bagian paling bawah sebelum tag penutup <code>&lt;/body&gt;</code>.</p>
+        
+        <pre>&lt;script&gt;
+    console.log("Halo dari JavaScript!");
+&lt;/script&gt;</pre>
+
+        <!-- SEKSI 2: CONSOLE LOG -->
+        <h2>2. Mengenal Console Developer Tools</h2>
+        <p>Bagi programmer JavaScript, <code>console.log()</code> adalah alat tempur utama untuk mengecek apakah kode kita berjalan dengan benar atau error. Hasil dari perintah ini tidak muncul di halaman web biasa, melainkan di dalam <strong>Console Browser</strong> (Klik kanan di browser -> Inspect -> pilih tab Console).</p>
+
+        <!-- SEKSI LIVE DEMO -->
+        <h2>Hasil Live Demo di Browser</h2>
+        <p>Tombol di bawah ini sudah ditanami fungsi JavaScript interaktif sederhana bernama <code>alert()</code>. Coba kamu klik!</p>
+        
+        <div class="demo-box">
+            <div class="demo-title">Live Preview</div>
+            <button class="btn-js" onclick="jalankanPesan()">Klik Saya!</button>
+        </div>
+
+        <!-- TOMBOL NAVIGASI BAWAH -->
+        <div style="display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+            <a href="../index.html" style="padding: 10px 20px; background-color: #f1f5f9; color: #475569; text-decoration: none; border-radius: 8px; font-weight: 600;">&larr; Ke Dashboard</a>
+            <a href="js-variabel.html" style="padding: 10px 20px; background-color: #ca8a04; color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">Materi Selanjutnya &rarr;</a>
+        </div>
+
+    </div>
+
+    <!-- LOGIKA JAVASCRIPT AKAN DIKUTIP OLEH TOMBOL DI ATAS -->
+    <script>
+        function jalankanPesan() {
+            alert("Selamat! Kamu berhasil mengeksekusi kode JavaScript pertamamu 🎉");
+            console.log("Tombol telah berhasil diklik oleh user.");
+        }
+    </script>
+
+</body>
+</html>

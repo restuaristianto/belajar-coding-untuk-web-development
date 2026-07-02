@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 02 JS: Variabel & Tipe Data Komprehensif</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.8;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 45px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #b45309;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        h1 {
+            color: #ca8a04;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #facc15;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0f172a;
+            font-size: 1.5rem;
+            margin: 35px 0 15px 0;
+            border-left: 4px solid #ca8a04;
+            padding-left: 10px;
+        }
+        h3 {
+            color: #334155;
+            font-size: 1.15rem;
+            margin: 20px 0 10px 0;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        code {
+            background-color: #f1f5f9;
+            color: #b91c1c;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+        }
+        pre {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+        .demo-box {
+            background-color: #fef9c3;
+            border-left: 4px solid #ca8a04;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .demo-title {
+            font-weight: bold;
+            color: #854d0e;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        ol, ul {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .info-note {
+            background-color: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+        .interactive-panel {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin-top: 15px;
+        }
+        .btn-js {
+            background-color: #ca8a04;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn-js:hover {
+            background-color: #a16207;
+        }
+        .output-screen {
+            background: #1e293b;
+            color: #38bdf8;
+            font-family: monospace;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+            min-height: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="../index.html" class="back-link">← Kembali ke Dashboard</a>
+        
+        <h1>Materi 02: Bekerja dengan Variabel & Tipe Data</h1>
+        <p>Dalam dunia pemrograman, program komputer bekerja dengan cara menerima data, memproses data tersebut, dan menghasilkan output. Untuk mengelola data di dalam memori komputer, kita membutuhkan wadah penampung yang disebut <strong>Variabel</strong>, serta pengenal karakteristik data yang disebut <strong>Tipe Data</strong>.</p>
+
+        <!-- SEKSI 1: VARIABEL -->
+        <h2>1. Apa itu Variabel? (Wadah Memori)</h2>
+        <p>Bayangkan variabel sebagai sebuah kotak kardus di gudang. Kotak tersebut kita tempelkan label nama (Identifikator) agar mudah dicari, lalu kita masukkan barang (Nilai/Value) ke dalamnya. Di JavaScript modern, ada tiga kata kunci untuk mendeklarasikan sebuah variabel:</p>
+        
+        <h3>A. <code>const</code> (Constant)</h3>
+        <p>Digunakan untuk mendeklarasikan variabel yang nilainya **tetap (inkonsisten untuk diubah)** setelah pertama kali diisi. Jika kamu mencoba mengubah nilai variabel <code>const</code> di tengah jalan, JavaScript akan melemparkan error. Sangat disarankan untuk menjaga keamanan data yang tidak boleh berubah (seperti nilai Pi, URL API, atau nama instansi).</p>
+
+        <h3>B. <code>let</code></h3>
+        <p>Digunakan untuk variabel yang nilainya **bisa berubah-ubah** seiring berjalannya aplikasi (mutable). Contohnya seperti skor game, hitungan looping, atau status login pengguna.</p>
+
+        <h3>C. <code>var</code> (Warisan Lama / Deprecated)</h3>
+        <p>Merupakan cara lama sebelum tahun 2015 (ES6). <code>var</code> memiliki kelemahan fatal bernama <em>function-scoped</em> dan rentan terkena isu <em>hoisting</em> yang bisa memicu bug halus pada aplikasi besar. **Sangat disarankan untuk dihindari** dan beralih sepenuhnya ke <code>let</code> atau <code>const</code>.</p>
+
+        <pre>// Contoh Deklarasi Variabel Modern
+const namaNegara = "Indonesia"; // Tidak bisa diubah
+let skorPemain = 100;           // Bisa diubah nilainya
+
+skorPemain = 150; // Valid!
+// namaNegara = "Malaysia"; // ERROR! TypeError</pre>
+
+        <!-- SEKSI 2: TIPE DATA -->
+        <h2>2. Memahami Jenis-Jenis Tipe Data Primitif</h2>
+        <p>JavaScript adalah bahasa bergaya <em>loosely typed</em> (atau <em>dynamic typing</em>), artinya kamu tidak perlu menuliskan jenis tipe datanya secara eksplisit saat membuat variabel; JavaScript akan mendeteksinya secara otomatis. Berikut kelompok tipe data primitif utama:</p>
+        
+        <ul>
+            <li><strong>String</strong>: Konten berupa teks biasa. Wajib dibungkus oleh tanda kutip tunggal (<code>'...'</code>), kutip ganda (<code>"..."</code>), atau backtick (<code>`...`</code>).</li>
+            <li><strong>Number</strong>: Segala jenis angka, baik angka bulat (integer) maupun angka desimal/pecahan (float). Tidak membutuhkan tanda kutip.</li>
+            <li><strong>Boolean</strong>: Tipe data logika yang hanya memiliki dua kemungkinan nilai standar: <code>true</code> (benar) atau <code>false</code> (salah). Sangat krusial untuk sistem percabangan kondisi.</li>
+            <li><strong>Null</strong>: Representasi sengaja dari sebuah nilai yang kosong atau tidak ada objeknya sama sekali.</li>
+            <li><strong>Undefined</strong>: Kondisi di mana variabel sudah dibuat/dideklarasikan, namun belum pernah diberikan nilai apapun ke dalamnya.</li>
+        </ul>
+
+        <pre>// Demonstrasi Tipe Data
+let namaLengkap = "Restu Adi"; // String
+let umur = 22;                 // Number
+let apakahWargaLokal = true;   // Boolean
+let dataPacar = null;          // Null (Kosong)
+let alamatRumah;               // Undefined (Belum diisi)</pre>
+
+        <div class="info-note">
+            <strong>💡 Pro-Tip Analisis:</strong> Kamu bisa menggunakan operator bawaan <code>typeof(namaVariabel)</code> di JavaScript untuk mendeteksi tipe data apa yang sedang aktif di dalam variabel tersebut.
+        </div>
+
+        <!-- SEKSI LIVE DEMO INTERAKTIF -->
+        <h2>Hasil Uji Coba Konsep (Live Interactive)</h2>
+        <p>Di bawah ini adalah simulasi script dinamis untuk memproses variabel dan tipe data secara langsung di browser tanpa merusak kodingan asal:</p>
+        
+        <div class="demo-box">
+            <div class="demo-title">Live Interactive Preview</div>
+            <p>Klik tombol di bawah untuk mengeksekusi script yang menggabungkan berbagai tipe data (String, Number, dan Boolean) menjadi satu kalimat utuh.</p>
+            
+            <div class="interactive-panel">
+                <button class="btn-js" onclick="jalankanSimulasiData()">Jalankan Script Logika</button>
+                <div class="output-screen" id="console-output">// Hasil cetakan console.log() akan muncul di sini...</div>
+            </div>
+        </div>
+
+        <!-- TOMBOL NAVIGASI BAWAH -->
+        <div style="display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+            <a href="js-pengenalan.html" style="padding: 10px 20px; background-color: #f1f5f9; color: #475569; text-decoration: none; border-radius: 8px; font-weight: 600;">&larr; Materi Sebelumnya</a>
+            <a href="js-logika.html" style="padding: 10px 20px; background-color: #ca8a04; color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">Materi Selanjutnya &rarr;</a>
+        </div>
+
+    </div>
+
+    <!-- SCRIPT SIMULASI NYATA -->
+    <script>
+        function jalankanSimulasiData() {
+            // Deklarasi data internal
+            const namaMentor = "Alex";
+            let totalMateri = 6;
+            let statusKelulusan = true;
+            
+            // Proses penggabungan teks (Template Literals)
+            let hasilKalimat = `[SISTEM]: Mentor bernama ${namaMentor} mengajar ${totalMateri} materi utama. Status kelulusan siswa: ${statusKelulusan}. Tipe data totalMateri adalah: ${typeof(totalMateri)}`;
+            
+            // Tampilkan ke layar simulasi buatan
+            document.getElementById('console-output').innerText = hasilKalimat;
+            
+            // Cetak juga ke console inspect asli milik browser
+            console.log("Variabel berhasil diproses!");
+        }
+    </script>
+
+</body>
+</html>

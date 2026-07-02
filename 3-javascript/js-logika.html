@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 03 JS: Logika Percabangan & Perulangan Mendalam</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.8;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #b45309;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        h1 {
+            color: #ca8a04;
+            font-size: 2.4rem;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #facc15;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0f172a;
+            font-size: 1.6rem;
+            margin: 40px 0 20px 0;
+            border-left: 5px solid #ca8a04;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #334155;
+            font-size: 1.2rem;
+            margin: 25px 0 10px 0;
+            font-weight: 600;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        code {
+            background-color: #f1f5f9;
+            color: #b91c1c;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+        }
+        pre {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .demo-box {
+            background-color: #fef9c3;
+            border-left: 4px solid #ca8a04;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .demo-title {
+            font-weight: bold;
+            color: #854d0e;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        ol, ul {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .danger-zone {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 6px;
+        }
+        .danger-title {
+            color: #991b1b;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .grid-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        .interactive-panel {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #475569;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        .btn-js {
+            background-color: #ca8a04;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+            font-size: 1rem;
+        }
+        .btn-js:hover {
+            background-color: #a16207;
+        }
+        .output-screen {
+            background: #1e293b;
+            color: #38bdf8;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            min-height: 60px;
+            white-space: pre-line;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="../index.html" class="back-link">← Kembali ke Dashboard</a>
+        
+        <h1>Materi 03: Alur Kendali (Percabangan & Perulangan)</h1>
+        <p>Secara default, browser membaca kode JavaScript dari atas ke bawah baris demi baris secara berurutan. Namun, dalam aplikasi nyata, kita ingin program kita cerdas: bisa melompati baris tertentu jika kondisi tidak terpenuhi (Percabangan), atau mengulang kode yang sama berkali-kali tanpa menulisnya manual (Perulangan). Inilah yang disebut dengan <strong>Control Flow</strong>.</p>
+
+        <!-- SEKSI 1: PERCABANGAN -->
+        <h2>1. Pengkondisian / Percabangan (Decision Making)</h2>
+        <p>Percabangan digunakan untuk mengarahkan jalannya program berdasarkan hasil evaluasi kondisi logika yang bernilai <code>true</code> atau <code>false</code>.</p>
+        
+        <h3>A. Struktur <code>if</code>, <code>else if</code>, dan <code>else</code></h3>
+        <p>Struktur ini menguji kondisi dari atas. Begitu ada kondisi yang bernilai benar (<code>true</code>), blok kode di dalamnya dieksekusi, dan sisa percabangan di bawahnya akan diabaikan.</p>
+        
+        <pre>let nilaiUjian = 85;
+
+if (nilaiUjian >= 90) {
+    console.log("Predikat: A");
+} else if (nilaiUjian >= 75) {
+    console.log("Predikat: B"); // Ini yang akan dieksekusi
+} else {
+    console.log("Predikat: C");
+}</pre>
+
+        <h3>B. Struktur <code>switch-case</code></h3>
+        <p>Sangat ideal digunakan ketika kondisi yang diperiksa adalah perbandingan nilai tunggal yang spesifik (bukan rentang nilai/range) terhadap satu variabel tunggal.</p>
+        <pre>let kodeHari = 2;
+switch (kodeHari) {
+    case 1:
+        console.log("Hari Senin");
+        break;
+    case 2:
+        console.log("Hari Selasa"); // Terpilih!
+        break;
+    default:
+        console.log("Hari tidak dikenal");
+}</pre>
+        <p><em>Note:</em> Jangan lupa menuliskan perintah <code>break;</code> di akhir setiap case, jika tidak, program akan terus merosot mengeksekusi case di bawahnya walaupun kondisinya salah (disebut efek *fall-through*).</p>
+
+        <!-- SEKSI 2: PERULANGAN -->
+        <h2>2. Perulangan (Looping)</h2>
+        <p>Perulangan memangkas kode yang redundan. Mengulang cetakan kalimat 1.000 kali tidak perlu memakan 1.000 baris kodingan, cukup gunakan 3 baris perintah loop.</p>
+
+        <h3>A. <code>for</code> Loop (Jumlah Perulangan Pasti)</h3>
+        <p>Digunakan ketika kita sudah tahu persis berapa kali perulangan tersebut harus berjalan dari awal.</p>
+        <pre>for (let i = 1; i &lt;= 3; i++) {
+    console.log(`Perulangan ke-${i}`);
+}</pre>
+        <p>Anatomi di dalam tanda kurung: <code>let i = 1</code> (Inisialisasi nilai awal); <code>i &lt;= 3</code> (Kondisi batas perulangan); <code>i++</code> (Increment/penambah nilai di setiap putaran).</p>
+
+        <h3>B. <code>while</code> Loop (Berdasarkan Kondisi Logika)</h3>
+        <p>Digunakan saat jumlah perulangan tidak diketahui secara pasti, dan loop hanya akan terus berputar selama kondisi di dalam kurung masih bernilai <code>true</code>.</p>
+        <pre>let energi = 3;
+while (energi > 0) {
+    console.log("Karakter berjalan...");
+    energi--; // Mengurangi energi agar tidak loop selamanya
+}</pre>
+
+        <div class="danger-zone">
+            <div class="danger-title">⚠️ Waspada Infinite Loop!</div>
+            <p>Jika kamu lupa menuliskan decrement (seperti <code>energi--</code> atau <code>i++</code>), kondisi loop akan selamanya bernilai <code>true</code>. Browser akan dipaksa memproses data tanpa henti hingga memori komputer penuh, mengakibatkan browser macet total (crash/freeze).</p>
+        </div>
+
+        <!-- SEKSI LIVE DEMO INTERAKTIF -->
+        <h2>Uji Coba Lab Logika & Looping</h2>
+        <p>Mari uji coba teori di atas secara langsung. Masukkan angka acak pada inputan untuk melihat bagaimana sistem logika percabangan dan perulangan bekerja di balik layar.</p>
+        
+        <div class="demo-box">
+            <div class="demo-title">Live Simulator Engine</div>
+            
+            <div class="grid-split">
+                <!-- PANEL PERCABANGAN -->
+                <div class="interactive-panel">
+                    <h3>Simulasi Cek Kelulusan (If-Else)</h3>
+                    <div class="input-group">
+                        <label for="input-nilai">Masukkan Nilai Kamu (0-100):</label>
+                        <input type="number" id="input-nilai" placeholder="Contoh: 78" min="0" max="100">
+                    </div>
+                    <button class="btn-js" onclick="ujiPercabangan()">Evaluasi Nilai</button>
+                    <div class="output-screen" id="output-if">// Hasil evaluasi muncul di sini...</div>
+                </div>
+
+                <!-- PANEL PERULANGAN -->
+                <div class="interactive-panel">
+                    <h3>Simulasi Bom Waktu (For Loop)</h3>
+                    <div class="input-group">
+                        <label for="input-loop">Jumlah Detakan Mundur:</label>
+                        <input type="number" id="input-loop" placeholder="Contoh: 5" min="1" max="10">
+                    </div>
+                    <button class="btn-js" onclick="ujiPerulangan()">Luncurkan Roket</button>
+                    <div class="output-screen" id="output-loop">// Hasil hitung mundur muncul di sini...</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TOMBOL NAVIGASI BAWAH -->
+        <div style="display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+            <a href="js-variabel.html" style="padding: 10px 20px; background-color: #f1f5f9; color: #475569; text-decoration: none; border-radius: 8px; font-weight: 600;">&larr; Materi Sebelumnya</a>
+            <a href="js-struktur-data.html" style="padding: 10px 20px; background-color: #ca8a04; color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">Materi Selanjutnya &rarr;</a>
+        </div>
+
+    </div>
+
+    <!-- LOGIKA PEMROSES DATA LIVE -->
+    <script>
+        function ujiPercabangan() {
+            let nilai = parseInt(document.getElementById('input-nilai').value);
+            let screen = document.getElementById('output-if');
+            
+            if (isNaN(nilai) || nilai < 0 || nilai > 100) {
+                screen.innerText = "[ERROR]: Masukkan angka yang valid antara 0 sampai 100!";
+                return;
+            }
+
+            // Eksekusi Logika If-Else
+            if (nilai >= 80) {
+                screen.innerText = `[IF-ELSE]: Nilai Anda ${nilai}. \nStatus: LULUS dengan predikat Terpuji (Sangat Baik)! 🌟`;
+            } else if (nilai >= 65) {
+                screen.innerText = `[IF-ELSE]: Nilai Anda ${nilai}. \nStatus: LULUS secara pas-pasan. Pertahankan belajar! 👍`;
+            } else {
+                screen.innerText = `[IF-ELSE]: Nilai Anda ${nilai}. \nStatus: TIDAK LULUS. Silakan ikuti ujian perbaikan (Remedial). 📚`;
+            }
+        }
+
+        function ujiPerulangan() {
+            let jumlah = parseInt(document.getElementById('input-loop').value);
+            let screen = document.getElementById('output-loop');
+            
+            if (isNaN(jumlah) || jumlah < 1 || jumlah > 10) {
+                screen.innerText = "[ERROR]: Batasi detakan antara 1 sampai 10 saja demi keamanan memori!";
+                return;
+            }
+
+            let hasilCetak = "[FOR LOOP START]\n";
+            
+            // Eksekusi Logika For Loop Mundur
+            for (let i = jumlah; i > 0; i--) {
+                hasilCetak += `Menghitung mundur... T-Minus ${i} detik\n`;
+            }
+            
+            hasilCetak += "🚀 ROKET MELUNCUR!! STRATOSFER BERHASIL TEMBUS!";
+            screen.innerText = hasilCetak;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi 05 JS: Eksplorasi DOM API Mendalam</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.8;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #b45309;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        h1 {
+            color: #ca8a04;
+            font-size: 2.4rem;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #facc15;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #0f172a;
+            font-size: 1.6rem;
+            margin: 40px 0 20px 0;
+            border-left: 5px solid #ca8a04;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #334155;
+            font-size: 1.2rem;
+            margin: 25px 0 10px 0;
+            font-weight: 600;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        code {
+            background-color: #f1f5f9;
+            color: #b91c1c;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+        }
+        pre {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .demo-box {
+            background-color: #fef9c3;
+            border-left: 4px solid #ca8a04;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .demo-title {
+            font-weight: bold;
+            color: #854d0e;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .info-note {
+            background-color: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+        
+        /* DESAIN INTERAKTIF LAB DOM */
+        .dom-sandbox {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+        #target-box {
+            width: 150px;
+            height: 150px;
+            background-color: #3b82f6;
+            margin: 20px auto;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .control-panel {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .btn-dom {
+            background-color: #1e293b;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 0.9rem;
+        }
+        .btn-dom:hover {
+            background-color: #475569;
+        }
+        .btn-reset {
+            background-color: #ef4444;
+        }
+        .btn-reset:hover {
+            background-color: #dc2626;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="../index.html" class="back-link">← Kembali ke Dashboard</a>
+        
+        <h1>Materi 05: Eksplorasi DOM API</h1>
+        <p>Ketika halaman web dimuat oleh browser, browser otomatis mengubah struktur HTML menjadi pohon objek terstruktur yang disebut <strong>DOM (Document Object Model)</strong>. Melalui DOM API, JavaScript mendapatkan kendali penuh untuk membaca, menambah, menghapus, atau mengubah elemen HTML dan gaya CSS secara dinamis saat user berinteraksi.</p>
+
+        <!-- SEKSI 1: MEMILIH ELEMEN -->
+        <h2>1. DOM Selector (Menyeleksi Elemen)</h2>
+        <p>Sebelum memanipulasi elemen HTML, JavaScript harus mencari dan "menembak" elemen tersebut terlebih dahulu melalui beberapa metode selector bawaan:</p>
+        
+        <ul>
+            <li><code>document.getElementById("id-elemen")</code>: Memilih satu elemen spesifik berdasarkan atribut <code>id</code>-nya.</li>
+            <li><code>document.getElementsByClassName("nama-class")</code>: Memilih seluruh elemen yang memiliki nama <code>class</code> tertentu.</li>
+            <li><code>document.querySelector(".class-atau-#id")</code>: Metode modern yang fleksibel karena menggunakan penulisan selector yang sama persis seperti CSS.</li>
+        </ul>
+
+        <pre>// Contoh menyeleksi elemen
+const kotakTarget = document.getElementById("target-box");
+const tombolUbah = document.querySelector("#btn-ubah-warna");</pre>
+
+        <!-- SEKSI 2: MANIPULASI ELEMEN -->
+        <h2>2. Modifikasi Konten & Style CSS</h2>
+        <p>Setelah elemen disimpan ke dalam variabel, kita bisa memodifikasi isinya menggunakan properti JavaScript:</p>
+        
+        <h3>A. Mengubah Teks (<code>innerText</code> vs <code>innerHTML</code>)</h3>
+        <p>Properti <code>innerText</code> digunakan untuk menyisipkan teks biasa tanpa format HTML. Sedangkan <code>innerHTML</code> digunakan jika kita ingin menyisipkan teks yang mengandung tag HTML aktif.</p>
+        <pre>kotakTarget.innerText = "Teks Baru!";
+kotakTarget.innerHTML = "&lt;strong&gt;Teks Tebal Baru&lt;/strong&gt;";</pre>
+
+        <h3>B. Mengubah Gaya Tampilan (<code>style.properti</code>)</h3>
+        <p>Kita bisa memanipulasi CSS langsung dari JavaScript. Penulisan properti CSS yang memiliki tanda hubung (seperti <code>background-color</code>) wajib diubah menjadi format <em>camelCase</em> (menjadi <code>backgroundColor</code>).</p>
+        <pre>kotakTarget.style.backgroundColor = "green";
+kotakTarget.style.borderRadius = "50%";</pre>
+
+        <!-- SEKSI 3: EVENT LISTENER -->
+        <h2>3. Menangkap Aksi User (Event Listener)</h2>
+        <p>Halaman web bisa interaktif karena JavaScript mendengarkan aksi dari user (disebut **Event**). Contoh event adalah klik mouse, ketikan keyboard, atau scroll layar. Kita menggunakan fungsi <code>addEventListener()</code> untuk menangkap event tersebut.</p>
+        
+        <pre>// Menjalankan fungsi tertentu saat tombol diklik
+tombolUbah.addEventListener("click", function() {
+    alert("Tombol berhasil mendeteksi klik!");
+});</pre>
+
+        <div class="info-note">
+            <strong>💡 Mengapa Materi Ini Penting?</strong> Tanpa DOM API, JavaScript tidak akan bisa menyentuh visual halaman web. DOM adalah jembatan yang membuat logika kode di balik layar berubah menjadi interaksi nyata di sisi user interface (UI).
+        </div>
+
+        <!-- SEKSI LIVE DEMO INTERAKTIF -->
+        <h2>Laboratorium Manipulasi DOM (Live Preview)</h2>
+        <p>Mari kita lakukan eksperimen langsung. Klik tombol-tombol kendali di bawah ini untuk melihat bagaimana JavaScript mengubah properti objek visual kotak biru secara *real-time*!</p>
+        
+        <div class="demo-box">
+            <div class="demo-title">DOM Sandbox Environment</div>
+            
+            <div class="dom-sandbox">
+                <!-- Elemen HTML yang dimanipulasi via DOM -->
+                <div id="target-box">KOTAK</div>
+                
+                <!-- Panel Tombol Kendali -->
+                <div class="control-panel">
+                    <button class="btn-dom" id="btn-ubah-teks">Ubah Teks</button>
+                    <button class="btn-dom" id="btn-ubah-warna">Ubah Warna</button>
+                    <button class="btn-dom" id="btn-ubah-bentuk">Ubah Bentuk</button>
+                    <button class="btn-dom btn-reset" id="btn-reset-dom">Reset Kotak</button>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- TOMBOL NAVIGASI BAWAH -->
+        <div style="display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+            <a href="js-struktur-data.html" style="padding: 10px 20px; background-color: #f1f5f9; color: #475569; text-decoration: none; border-radius: 8px; font-weight: 600;">&larr; Materi Sebelumnya</a>
+            <a href="js-async.html" style="padding: 10px 20px; background-color: #ca8a04; color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">Materi Selanjutnya &rarr;</a>
+        </div>
+
+    </div>
+
+    <!-- LOGIKA JAVASCRIPT DOM -->
+    <script>
+        // 1. Menyeleksi semua elemen HTML yang dibutuhkan
+        const kotak = document.getElementById("target-box");
+        const btnUbahTeks = document.getElementById("btn-ubah-teks");
+        const btnUbahWarna = document.getElementById("btn-ubah-warna");
+        const btnUbahBentuk = document.getElementById("btn-ubah-bentuk");
+        const btnReset = document.getElementById("btn-reset-dom");
+
+        // 2. Memasang Event Listener untuk merespon klik user
+        
+        // Mengubah isi teks di dalam kotak
+        btnUbahTeks.addEventListener("click", function() {
+            kotak.innerText = "BERUBAH! ";
+        });
+
+        // Mengubah warna background kotak via CSS DOM
+        btnUbahWarna.addEventListener("click", function() {
+            kotak.style.backgroundColor = "#16a34a"; // Hijau sukses
+        });
+
+        // Mengubah border-radius dan skala ukuran kotak
+        btnUbahBentuk.addEventListener("click", function() {
+            kotak.style.borderRadius = "50%"; // Mengubah jadi lingkaran
+            kotak.style.transform = "scale(1.1)"; // Sedikit membesar
+        });
+
+        // Mengembalikan properti kotak ke setelan awal
+        btnReset.addEventListener("click", function() {
+            kotak.innerText = "KOTAK";
+            kotak.style.backgroundColor = "#3b82f6";
+            kotak.style.borderRadius = "8px";
+            kotak.style.transform = "scale(1.0)";
+        });
+    </script>
+
+</body>
+</html>
