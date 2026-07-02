@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Belajar Web Dev Modern</title>
+    <style>
+        /* CSS RESET & VARIABLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* HEADER HERO SECTION */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 4px solid #3b82f6;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #93c5fd;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* MAIN CONTAINER & GRID SYSTEM */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .grid-modules {
+            display: grid;
+            grid-template-columns: 1fr; /* Default Mobile: 1 kolom */
+            gap: 30px;
+        }
+
+        /* CARD STYLE */
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* BADGE & HEADER CARD */
+        .card-header {
+            padding: 24px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .html-theme { background: linear-gradient(135deg, #ea580c 0%, #ff7849 100%); }
+        .css-theme { background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%); }
+        .js-theme { background: linear-gradient(135deg, #ca8a04 0%, #facc15 100%); color: #1e293b; }
+
+        .badge {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .js-theme .badge {
+            background-color: rgba(0, 0, 0, 0.1);
+            color: #1e293b;
+        }
+
+        /* LIST MATERI */
+        .card-body {
+            padding: 24px;
+        }
+
+        .materi-list {
+            list-style: none;
+        }
+
+        .materi-item {
+            margin-bottom: 16px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 12px;
+        }
+
+        .materi-item:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .materi-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: #334155;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.2s ease;
+        }
+
+        .materi-link:hover {
+            color: #2563eb;
+        }
+
+        .number-badge {
+            background-color: #f1f5f9;
+            color: #64748b;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .materi-link:hover .number-badge {
+            background-color: #dbeafe;
+            color: #2563eb;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE BREAKPOINT (DESKTOP VERSION) */
+        @media (min-width: 768px) {
+            header {
+                padding: 70px 20px;
+            }
+            header h1 {
+                font-size: 3rem;
+            }
+            .grid-modules {
+                grid-template-columns: repeat(3, 1fr); /* Desktop: Otomatis bagi jadi 3 kolom rata */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Banner Utama -->
+    <header>
+        <h1>Pusat Belajar Web Development</h1>
+        <p>Kuasai coding HTML, CSS, dan JavaScript langkah demi langkah lewat panduan komprehensif ini.</p>
+    </header>
+
+    <!-- Main Content Grid -->
+    <div class="container">
+        <div class="grid-modules">
+
+            <!-- MODUL 1: HTML DASAR -->
+            <div class="card">
+                <div class="card-header html-theme">
+                    <span>Modul 1: HTML Dasar</span>
+                    <span class="badge">6 Materi</span>
+                </div>
+                <div class="card-body">
+                    <ul class="materi-list">
+                        <li class="materi-item">
+                            <a href="1-html/html-pengenalan.html" class="materi-link">
+                                <span class="number-badge">01</span> Pengenalan & Cara Kerja Web
+                            </a>
+                        </li>
+                        <li class="materi-item">
+                            <a href="1-html/html-struktur.html" class="materi-link">
+                                <span class="number-badge">02</span> Struktur Dasar Dokumen HTML
+                            </a>
+                        </li>
+                        <li class="materi-item">
+                            <a href="1-html/html-tag-dasar.html" class="materi-link">
+                                <span class="number-badge">03</span> Tag Dasar & Text Formatting
+                            </a>
+                        </li>
+                        <li class="materi-item">
+                            <a href="1-html/html-list-gambar.html" class="materi-link">
+                                <span class="number-badge">04</span> Membuat List & Menampilkan Gambar
+                            </a>
+                        </li>
+                        <li class="materi-item">
+                            <a href="1-html/html-link.html" class="materi-link">
+                                <span class="number-badge">05</span> Membuat Link & Navigasi
+                            </a>
+                        </li>
+                        <li class="materi-item">
+                            <a href="1-html/html-tabel.html" class="materi-link">
+                                <span class="number-badge">06</span> Membuat Tabel Data
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- MODUL 2: CSS -->
+            <div class="card">
+                <div class="card-header css-theme">
+                    <span>Modul 2: CSS Dasar</span>
+                    <span class="badge">5 Materi</span>
+                </div>
+                <div class="card-body">
+                    <ul class="materi-list">
+                        <li class="materi-item">
+                            <a href="2-css/css-pengenalan.html" class="materi-link">
+                                <span class="number-badge">01</span> Integrasi & Aturan CSS
+                            </a>
+                        </li>
+                        <li class="materi-item">
+                            <a href="2-css/css-selector.html" class="materi-link">
+                                <span class="number-badge">02</span> Mengenal Jenis Selector
+                            </a>
+                        </li>
+                        <li class="materi-item">
+                            <a href="2-css/css-text-styling.html" class="materi-link">
+                                <span class="number-badge">03</span> Manipulasi Gaya Teks
+                            </a>
+                        </li>
+                        <li class="materi-item">
+                            <a href="2-css/css-flexbox.html" class="materi-link">
+                                <span class="number-badge">04</span> Layout Modern: CSS Flexbox
+                            </a>
+                        </li>
+                        <li class="materi-item">
+                            <a href="2-css/css-grid.html" class="materi-link">
+                                <span class="number-badge">05</span> Layout Kompleks: CSS Grid
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- MODUL 3: JAVASCRIPT -->
+            <div class="card">
+                <div class="card-header js-theme">
+                    <span>Modul 3: JavaScript</span>
+                    <span class="badge">6 Materi</span>
+                </div>
+                <div class="card-body">
+                    <ul class="materi-list">
+                        <li class="materi-item">
+                            <a href="3-javascript/js-pengenalan.html" class="materi-link">
+                                <span class="number-badge">01</span> Dasar Kerja JavaScript
+                            </a>
+                        </li>
+                        <li class="materi-item">
+                            <a href="3-javascript/js-variabel.html" class="materi-link">
+                                <span class="number-badge">02</span> Variabel & Tipe Data
+                            </a>
+                        </li>
+                        <li class="materi-item">
+                            <a href="3-javascript/js-logika.html" class="materi-link">
+                                <span class="number-badge">03</span> Logika & Perulangan
+                            </a>
+                        </li>
+                        <li class="materi-item">
+                            <a href="3-javascript/js-struktur-data.html" class="materi-link">
+                                <span class="number-badge">04</span> Struktur Data: Array & Object
+                            </a>
+                        </li>
+                        <li class="materi-item">
+                            <a href="3-javascript/js-dom.html" class="materi-link">
+                                <span class="number-badge">05</span> Eksplorasi DOM API
+                            </a>
+                        </li>
+                        <li class="materi-item">
+                            <a href="3-javascript/js-async.html" class="materi-link">
+                                <span class="number-badge">06</span> Asynchronous & Fetch API
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Project Belajar Koding. Crafted with Love.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
